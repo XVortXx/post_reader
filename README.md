@@ -1,17 +1,16 @@
-# post_reader
+# Post Reader 📱
 
-A new Flutter project.
+A Flutter mobile application built as part of the **Smart Mobile App Development with AI** course at Kinneret Academic College. The app demonstrates asynchronous REST API integration using the `http` package to fetch and create posts via [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
-## Getting Started
+## Features
+- **Fetch Posts (`GET`):** Retrieves a list of 100 posts asynchronously with a 10-second timeout and HTTP status code validation.
+- **State Management UI:** Uses `FutureBuilder` to cleanly handle loading (`CircularProgressIndicator`), error (with a `Retry` button), and data states.
+- **Pull-to-Refresh:** Supports refreshing the post list via `RefreshIndicator`.
+- **Create Post (`POST`):** Sends a new post payload as JSON and displays a confirmation `SnackBar` with the newly assigned post ID (`#101`).
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Structure
+```text
+lib/
+├── main.dart          # UI layer, FutureBuilder, and user interactions
+├── api_service.dart   # Network layer handling GET and POST requests
+└── post.dart          # Post data model with fromJson() and toJson() serialization
